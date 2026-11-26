@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Modern Contractor</title>
+<meta name="description" content="Simple AI setup for contractors and the trades: general contractors, specialty trades and subs, and service businesses. Get paid right and get your evenings back from paperwork.">
+<meta property="og:title" content="The Modern Contractor">
+<meta property="og:description" content="Simple AI setup for contractors and the trades. Get paid right and get your evenings back from paperwork.">
+<meta property="og:url" content="https://themoderncontractor.net/">
+<link rel="icon" type="image/svg+xml" href="img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#14243f;--navy2:#0b1628;--amber:#e08a2c;--amber2:#f2b45a;--teal:#1e9a97;--gray:#5b6b80;--line:#e6ebf1;--bg:#f5f7fa;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Montserrat,Arial,sans-serif;color:var(--navy);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid rgba(20,36,63,.08)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  header img{height:42px;width:auto;display:block}
+  header nav{display:flex;align-items:center;gap:26px}
+  header nav a{text-decoration:none;font-weight:600;font-size:14px;color:var(--gray);transition:color .2s}
+  header nav a:hover{color:var(--amber)}
+  header nav a.cta{color:#fff;background:var(--navy);padding:9px 18px;border-radius:999px}
+  header nav a.cta:hover{background:var(--amber);color:#fff}
+  .hero{position:relative;overflow:hidden;color:#fff;padding:110px 0 120px;background:radial-gradient(1100px 500px at 85% -10%,rgba(224,138,44,.32),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(30,154,151,.22),transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%)}
+  .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+  .hero .wrap{position:relative;max-width:900px;text-align:center}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--amber2);border:1px solid rgba(242,180,90,.4);background:rgba(242,180,90,.08);padding:7px 16px;border-radius:999px;margin-bottom:26px}
+  .hero h1{font-size:clamp(34px,5.6vw,62px);font-weight:700;line-height:1.08;letter-spacing:-1.5px;margin-bottom:24px}
+  .hero h1 span{background:linear-gradient(90deg,var(--amber2),#ffd9a0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,.78);max-width:700px;margin:0 auto 36px}
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;padding:14px 26px;border-radius:999px;transition:transform .2s,background .2s}
+  .btn.primary{background:var(--amber);color:#fff;box-shadow:0 8px 24px rgba(224,138,44,.35)}
+  .btn.primary:hover{background:#ea9a3e;transform:translateY(-2px)}
+  .btn.ghost{color:#fff;border:1px solid rgba(255,255,255,.3)}
+  .btn.ghost:hover{background:rgba(255,255,255,.08)}
+  section{padding:96px 0}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+  h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;letter-spacing:-.8px;line-height:1.15;margin-bottom:12px}
+  .sub{color:var(--gray);font-size:17px;max-width:660px;margin-bottom:44px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px;display:flex;flex-direction:column;overflow:hidden}
+  .card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--accent,var(--amber))}
+  .tag{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent,var(--amber));margin-bottom:8px}
+  .card h3{font-size:22px;font-weight:700;letter-spacing:-.3px;margin-bottom:8px;line-height:1.25}
+  .who{color:var(--gray);font-size:15px;margin-bottom:18px}
+  .card ul{list-style:none;display:grid;gap:10px}
+  .card li{position:relative;padding-left:26px;font-size:15px}
+  .card li:before{content:"";position:absolute;left:0;top:8px;width:14px;height:8px;border-left:2.5px solid var(--accent,var(--amber));border-bottom:2.5px solid var(--accent,var(--amber));transform:rotate(-45deg)}
+  .pains{background:#fff}
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .q{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;font-weight:500;font-size:16px}
+  .q span{display:block;margin-top:10px;font-size:13px;font-weight:600;color:var(--gray)}
+  .after{margin-top:32px;font-size:18px;font-weight:600;max-width:760px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+  .step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
+  .step:before{counter-increment:s;content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;margin-bottom:16px}
+  .step h3{font-size:19px;margin-bottom:6px}
+  .step p{color:var(--gray);font-size:15px}
+  .note{margin-top:28px;color:var(--gray);font-size:15px}
+  .about{background:#fff}
+  .about .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:center}
+  .quote{font-size:clamp(19px,2.3vw,24px);font-weight:500;line-height:1.55;border-left:4px solid var(--amber);padding-left:28px}
+  .sig{margin-top:18px;font-weight:700;font-size:15px}
+  .sig span{display:block;font-weight:500;color:var(--gray)}
+  .contact{padding:96px 0}
+  .contact .box{border-radius:28px;padding:64px 40px;text-align:center;color:#fff;background:radial-gradient(700px 300px at 100% 0%,rgba(224,138,44,.35),transparent 60%),linear-gradient(135deg,var(--navy),var(--navy2))}
+  .contact h2{color:#fff}
+  .contact .sub{color:rgba(255,255,255,.78);margin:0 auto 30px}
+  .contact .small{margin-top:22px;font-size:14px;color:rgba(255,255,255,.6)}
+  .contact .small a{color:rgba(255,255,255,.85)}
+  footer{padding:32px 0;color:var(--gray);font-size:14px;border-top:1px solid var(--line)}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  footer img{height:30px}
+  footer a{color:var(--gray)}
+  @media (max-width:980px){.grid,.quotes,.steps{grid-template-columns:1fr}.about .wrap{grid-template-columns:1fr;gap:28px}}
+  @media (max-width:820px){
+    header nav a:not(.cta){display:none}
+    header img{height:34px}
+    .hero{padding:80px 0 88px}
+    section,.contact{padding:72px 0}
+    .card{padding:28px}
+    .contact .box{padding:48px 24px}
+    footer .wrap{justify-content:center;text-align:center}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="/"><img src="img/logo.svg" alt="The Modern Contractor"></a>
+    <nav><a href="#tracks">Who it's for</a><a href="#how">How it works</a><a href="#about">About</a><a class="cta" href="#contact">Book a free call</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">AI setup for contractors and the trades</span>
+    <h1>Get paid right. <span>Get your evenings back.</span></h1>
+    <p>AI isn't going to replace you. The contractors who know how to use it to run a better business will. I set it up with you, on your phone, around your real jobs, so the paperwork stops eating your nights.</p>
+    <div class="btns"><a class="btn primary" href="#tracks">Which one are you? &darr;</a><a class="btn ghost" href="#contact">Book a free 15-minute call</a></div>
+  </div>
+</div>
+
+<section id="tracks">
+  <div class="wrap">
+    <div class="kicker">Built for how you work</div>
+    <h2>Which one are you?</h2>
+    <p class="sub">A general contractor running subs and draws needs a different setup than a lawn crew that just needs invoices out the door. Pick the one that sounds like you.</p>
+    <div class="grid">
+      <div class="card" style="--accent:#e08a2c">
+        <div class="tag">Track 1</div>
+        <h3>General Contractors</h3>
+        <p class="who">Residential and light commercial GCs with a handful of regular subs, where you or one office person does the paperwork.</p>
+        <ul>
+          <li>Sub insurance and W-9s on file, with a text before a policy lapses</li>
+          <li>The right lien waiver in before every sub payment</li>
+          <li>Draws and progress bills matched to sub invoices, nothing billed twice or missed</li>
+          <li>Change orders from a voice note, signed and onto the next draw</li>
+          <li>Simple job updates for your clients</li>
+        </ul>
+      </div>
+      <div class="card" style="--accent:#1e9a97">
+        <div class="tag">Track 2</div>
+        <h3>Specialty Trades and Subs</h3>
+        <p class="who">Roofers, electricians, plumbers, HVAC, drywall, siding and other trades who bid to GCs and homeowners.</p>
+        <ul>
+          <li>Estimates and bids out fast, with follow-ups that don't slip</li>
+          <li>Job notes and photos filed to the right job as you go</li>
+          <li>Permits and inspections tracked</li>
+          <li>Invoices built from the job, and a clear trail to get paid by the GC</li>
+          <li>Roofers: photo reports and insurance-claim paperwork, from someone who has worked the claims side</li>
+        </ul>
+      </div>
+      <div class="card" style="--accent:#5b8c3a">
+        <div class="tag">Track 3</div>
+        <h3>Service and Route Businesses</h3>
+        <p class="who">Lawn care, pool, pest control, cleaning and handyman crews. You don't need a big system, just the busywork gone.</p>
+        <ul>
+          <li>Say it out loud, and the invoice is done</li>
+          <li>Expenses and receipts logged by text</li>
+          <li>Recurring billing for regular customers</li>
+          <li>Scheduling and reminders</li>
+          <li>Missed-call text-back and review requests</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pains">
+  <div class="wrap">
+    <div class="kicker">Sound familiar?</div>
+    <h2>The paperwork costs more than time.</h2>
+    <p class="sub">One missing piece of paper can mean paying twice, eating a lien, waiting weeks on a draw, or losing the job to whoever called back first.</p>
+    <div class="quotes">
+      <div class="q">"I paid the drywall guy, and his supplier still sent my owner a Notice to Owner."<span>General contractor</span></div>
+      <div class="q">"I never got his W-9, and now it's January and I owe him a 1099."<span>General contractor</span></div>
+      <div class="q">"The lender won't release the draw until I bring every waiver."<span>General contractor</span></div>
+      <div class="q">"I sent the estimate two weeks ago and never followed up."<span>Specialty trade</span></div>
+      <div class="q">"I missed the call while I was on a roof, and they hired somebody else."<span>Specialty trade</span></div>
+      <div class="q">"I do my invoices on Sunday night, from memory."<span>Service business</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2>No new software to learn.</h2>
+    <p class="sub">It runs on the phone you already carry, with one simple sheet for your business behind it.</p>
+    <div class="steps">
+      <div class="step"><h3>A free 15-minute call</h3><p>Tell me what eats your time. I'll tell you straight whether I can help and which setup fits.</p></div>
+      <div class="step"><h3>We set it up together</h3><p>I build it with you, using your real jobs, customers and subs. Nobody is left to figure it out alone.</p></div>
+      <div class="step"><h3>You talk, it does the paperwork</h3><p>Log a job, a payment or an expense by voice or text. You approve everything before it goes to a customer, owner or sub.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Who's behind it</div>
+      <h2>Built by someone who has done the work.</h2>
+    </div>
+    <div>
+      <p class="quote">I've spent years in sales and finance, and seven years in insurance claims working alongside contractors, roofers and mitigation companies. I've seen good contractors lose money and sleep to paperwork. The Modern Contractor is how I help fix that, one business at a time.</p>
+      <p class="sig">Dave Poelvoorde<span>Founder, The Modern Contractor</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="box">
+      <h2>Let's talk about your week.</h2>
+      <p class="sub">Book a free 15-minute call. Tell me what you do and what's slowing you down, and I'll tell you where to start.</p>
+      <a class="btn primary" href="mailto:dave@themoderncontractor.net?subject=Free%2015-minute%20call">Email dave@themoderncontractor.net</a>
+      <p class="small">Questions? <a href="mailto:info@themoderncontractor.net">info@themoderncontractor.net</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><img src="img/logo.svg" alt="The Modern Contractor"><span>&copy; 2026 Poelpro LLC. A <a href="https://poelproventures.com">Poelpro Ventures</a> company.</span></div>
+</footer>
+</body>
+</html>
