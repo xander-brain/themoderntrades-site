@@ -57,6 +57,16 @@
   .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .q{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;font-weight:500;font-size:16px}
   .q span{display:block;margin-top:10px;font-size:13px;font-weight:600;color:var(--gray)}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin:-20px 0 28px}
+  .f{font:inherit;font-size:14px;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+  .f:hover{border-color:var(--amber)}
+  .f.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .f:focus-visible{outline:3px solid var(--amber2);outline-offset:2px}
+  .q .fixline{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;font-weight:500;color:var(--gray)}
+  .q .fixline b{color:var(--amber)}
+  .q[hidden]{display:none}
+  .kitgrid .card{padding:28px}
+  .kitgrid .who{margin-bottom:0}
   .after{margin-top:32px;font-size:18px;font-weight:600;max-width:760px}
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
   .step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
@@ -95,7 +105,7 @@
 <header>
   <div class="wrap">
     <a href="/"><img src="img/tmt-lockup.svg" alt="The Modern Trades"></a>
-    <nav><a href="#tracks">Who it's for</a><a href="#how">How it works</a><a href="#about">About</a><a class="cta" href="#contact">Book a free call</a></nav>
+    <nav><a href="#tracks">Who it's for</a><a href="#problems">Problems we fix</a><a href="#how">How it works</a><a href="#about">About</a><a class="cta" href="#contact">Book a free call</a></nav>
   </div>
 </header>
 
@@ -145,6 +155,7 @@
           <li>The right lien waiver in before every sub payment</li>
           <li>Draws and progress bills matched to sub invoices, nothing billed twice or missed</li>
           <li>Change orders from a voice note, signed and onto the next draw</li>
+          <li>Crew check-ins and running-late texts to homeowners</li>
           <li>Simple job updates for your clients</li>
         </ul>
       </div>
@@ -153,6 +164,7 @@
         <h3>Specialty Trades and Subs</h3>
         <p class="who">Roofers, water mitigation and remediation, demolition, electricians, plumbers, HVAC, drywall, siding and other trades who bid to GCs and homeowners.</p>
         <ul>
+          <li>Missed calls answered with a text in a minute</li>
           <li>Estimates and bids out fast, with follow-ups that don't slip</li>
           <li>Job notes and photos filed to the right job as you go</li>
           <li>Permits and inspections tracked</li>
@@ -168,7 +180,7 @@
           <li>Say it out loud, and the invoice is done</li>
           <li>Expenses and receipts logged by text</li>
           <li>Recurring billing for regular customers</li>
-          <li>Scheduling and reminders</li>
+          <li>Rain-day texts to the whole route, and visit photos your customers see</li>
           <li>Missed-call text-back and review requests</li>
         </ul>
       </div>
@@ -176,19 +188,53 @@
   </div>
 </section>
 
-<section class="pains">
+<section id="problems" class="pains">
   <div class="wrap">
     <div class="kicker">Sound familiar?</div>
     <h2>The paperwork costs more than time.</h2>
-    <p class="sub">One missing piece of paper can mean paying twice, eating a lien, waiting weeks on a draw, or losing the job to whoever called back first.</p>
-    <div class="quotes">
-      <div class="q">"I paid the drywall guy, and his supplier still sent my owner a Notice to Owner."<span>General contractor</span></div>
-      <div class="q">"I never got his W-9, and now it's January and I owe him a 1099."<span>General contractor</span></div>
-      <div class="q">"The lender won't release the draw until I bring every waiver."<span>General contractor</span></div>
-      <div class="q">"I sent the estimate two weeks ago and never followed up."<span>Specialty trade</span></div>
-      <div class="q">"I missed the call while I was on a roof, and they hired somebody else."<span>Specialty trade</span></div>
-      <div class="q">"I do my invoices on Sunday night, from memory."<span>Service business</span></div>
+    <p class="sub">One missing piece of paper can mean paying twice, waiting weeks on a draw, or losing the job to whoever called back first. Here's what we hear most, and what your phone does about it.</p>
+    <div class="filters" role="group" aria-label="Show problems for">
+      <button type="button" class="f on" data-f="all">All</button>
+      <button type="button" class="f" data-f="gc">General contractors</button>
+      <button type="button" class="f" data-f="trades">Specialty trades</button>
+      <button type="button" class="f" data-f="service">Service and route</button>
     </div>
+    <div class="quotes">
+      <div class="q" data-t="gc">"The audit just billed me for my subs."<span>General contractor</span><p class="fixline"><b>The fix:</b> Sub insurance and W-9s on file, a text before a policy lapses, and no pay while it's expired.</p></div>
+      <div class="q" data-t="gc">"I paid the drywall guy, and his supplier still liened the house."<span>General contractor</span><p class="fixline"><b>The fix:</b> Every Notice to Owner logged, and the right Florida waiver in before every check.</p></div>
+      <div class="q" data-t="gc">"The draw came back over one missing waiver."<span>General contractor</span><p class="fixline"><b>The fix:</b> Draws built from percent complete and checked for missing waivers and double billing before they go out.</p></div>
+      <div class="q" data-t="gc trades">"They asked for it on site, and I never wrote it up."<span>Contractors and trades</span><p class="fixline"><b>The fix:</b> A voice note becomes a priced change order, signed by text before the work starts.</p></div>
+      <div class="q" data-t="gc trades">"The receipts are in the truck console."<span>Contractors and trades</span><p class="fixline"><b>The fix:</b> Text a photo of the receipt. It's read, tagged to the job and billed back.</p></div>
+      <div class="q" data-t="gc">"My bid was good in August. Lumber wasn't."<span>General contractor</span><p class="fixline"><b>The fix:</b> Every quote gets an expiration date, and you get a flag before you buy on an old price.</p></div>
+      <div class="q" data-t="gc service">"Nobody showed up, and the homeowner called me."<span>Contractors and crews</span><p class="fixline"><b>The fix:</b> A morning check-in text to each crew lead, and running-late texts to the homeowner.</p></div>
+      <div class="q" data-t="gc">"The check's made out to me, the homeowner and the mortgage company."<span>Restoration contractor</span><p class="fixline"><b>The fix:</b> Each lender's release steps tracked, and clean supplement packages from your photos.</p></div>
+      <div class="q" data-t="gc">"Failed inspection, and it was the paper."<span>General contractor</span><p class="fixline"><b>The fix:</b> A checklist text the day before: NOC posted, permit card up, plans on site.</p></div>
+      <div class="q" data-t="trades service">"I was on a ladder. By the time I called back, they'd booked someone else."<span>Trades and service</span><p class="fixline"><b>The fix:</b> Every missed call gets a text back within a minute, and you get a one-line summary.</p></div>
+      <div class="q" data-t="trades">"I did the work in March. The GC still hasn't paid me."<span>Specialty trade</span><p class="fixline"><b>The fix:</b> Every invoice goes out complete, with waiver, COI and photos, plus polite automatic follow-ups.</p></div>
+      <div class="q" data-t="trades service">"I sent the quote and never heard back."<span>Trades and service</span><p class="fixline"><b>The fix:</b> Follow-up texts at day 2, 7 and 14 in your words. They stop when the customer replies.</p></div>
+      <div class="q" data-t="trades service">"I have 12 Google reviews. The new guy has 200."<span>Trades and service</span><p class="fixline"><b>The fix:</b> A review request goes out the day the job's done. Unhappy customers come to you first.</p></div>
+      <div class="q" data-t="service">"The customer says we never came."<span>Service business</span><p class="fixline"><b>The fix:</b> A photo and a short voice note at each stop, and a "serviced today" text to the customer.</p></div>
+      <div class="q" data-t="service">"Rain day. Now I have to text 30 customers."<span>Service business</span><p class="fixline"><b>The fix:</b> Say "move Tuesday to Wednesday," and everyone on the route gets the text.</p></div>
+      <div class="q" data-t="service">"Fifty small invoices, and ten of them are late."<span>Service business</span><p class="fixline"><b>The fix:</b> Autopay and friendly reminders set up in what you already use.</p></div>
+      <div class="q" data-t="trades service">"My new helper quit, and I'm training another one."<span>Trades and service</span><p class="fixline"><b>The fix:</b> Explain each job once, out loud. It becomes a checklist on every new hire's phone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="kits">
+  <div class="wrap">
+    <div class="kicker">Start with one kit</div>
+    <h2>Pick the problem that costs you most. We fix that first.</h2>
+    <p class="sub">Each kit is a few simple setups on your phone and one sheet. Most businesses start with one or two and add more once it's paying off.</p>
+    <div class="grid kitgrid">
+      <div class="card" style="--accent:#e08a2c"><div class="tag">GCs and subs</div><h3>Pay Right</h3><p class="who">Sub insurance and W-9s, lien waivers before every check, and draws that go out right the first time.</p></div>
+      <div class="card" style="--accent:#e08a2c"><div class="tag">Everyone</div><h3>Field Capture</h3><p class="who">Change orders, receipts and visit photos captured on the job, in about 20 seconds, so nothing has to be remembered later.</p></div>
+      <div class="card" style="--accent:#1e9a97"><div class="tag">Trades and service</div><h3>Never Lose a Lead</h3><p class="who">Missed-call text-back, quote follow-ups and review requests, so the leads you pay for stay yours.</p></div>
+      <div class="card" style="--accent:#5b8c3a"><div class="tag">Service and route</div><h3>Route Day</h3><p class="who">Rain-day texts to the whole route, crew check-ins, and late invoices handled without the chasing.</p></div>
+      <div class="card" style="--accent:#1e9a97"><div class="tag">Any crew</div><h3>Crew Helper</h3><p class="who">Your way of doing each job, as a checklist on every new hire's phone, plus a reminder the day before each inspection.</p></div>
+      <div class="card" style="--accent:#e08a2c"><div class="tag">Restoration GCs</div><h3>Insurance Jobs</h3><p class="who">Mortgage company release steps tracked and supplement packages built from your photos. Paperwork only.</p></div>
+    </div>
+    <p class="note"><b>Straight talk:</b> this won't make a slow GC pay on purpose or find you more workers. It takes away the paperwork excuses and gives you your time back.</p>
   </div>
 </section>
 
@@ -232,5 +278,12 @@
 <footer>
   <div class="wrap"><img src="img/tmt-lockup.svg" alt="The Modern Trades"><span>&copy; 2026 Poelpro LLC. A <a href="https://poelproventures.com">Poelpro Ventures</a> company.</span></div>
 </footer>
+<script>
+document.querySelectorAll('.f').forEach(function(b){b.addEventListener('click',function(){
+  var f=b.getAttribute('data-f');
+  document.querySelectorAll('.f').forEach(function(x){x.classList.toggle('on',x===b)});
+  document.querySelectorAll('.quotes .q').forEach(function(q){q.hidden=!(f==='all'||q.getAttribute('data-t').split(' ').indexOf(f)>-1)});
+})});
+</script>
 </body>
 </html>
