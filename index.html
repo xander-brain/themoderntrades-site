@@ -89,6 +89,13 @@
   .kitprices td:nth-child(n+2){text-align:right;white-space:nowrap;font-weight:600;padding-left:16px}
   .kitprices th{text-align:right;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);padding-bottom:6px}
   .kitprices th:first-child{text-align:left}
+  .care{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+  .care .card ul{margin:10px 0 0;padding:0;list-style:none}
+  .care .card li{position:relative;padding-left:26px;margin:8px 0;font-size:15px}
+  .costs{margin-top:26px;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:24px 28px;font-size:15px}
+  .costs h3{margin-bottom:8px}
+  .costs ul{margin:8px 0 0 18px}
+  @media (max-width:980px){.care{grid-template-columns:1fr}}
   .sig{margin-top:18px;font-weight:700;font-size:15px}
   .sig span{display:block;font-weight:500;color:var(--gray)}
   .contact{padding:96px 0}
@@ -253,26 +260,56 @@
 <section id="pricing" style="background:#fff">
   <div class="wrap">
     <div class="kicker">Pricing</div>
-    <h2>One setup fee. A small monthly to keep it running.</h2>
-    <p class="sub">Most businesses start with the package for their track. The setup fee covers building it with you on your real jobs. The monthly covers your business text line, the AI, and small changes as you go.</p>
+    <h2>Pay once to set it up. It's yours.</h2>
+    <p class="sub">Most businesses start with the package for their track. The setup fee covers building it with you on your real jobs, plus 60 days of support while it settles in. After that, a care plan is optional.</p>
     <div class="grid">
-      <div class="card best" style="--accent:#e08a2c"><span class="badge">Most value</span><div class="tag">Track 1</div><h3>GC Package</h3><div class="price">$2,500 <small>setup</small></div><div class="permo">+ $179 a month</div><p class="who">Pay Right (all three levels) plus Field Capture: sub insurance and W-9s, lien waivers before every check, draws that go out right, and change orders and receipts from the job.</p></div>
-      <div class="card" style="--accent:#1e9a97"><div class="tag">Track 2</div><h3>Trades Package</h3><div class="price">$699 <small>setup</small></div><div class="permo">+ $129 a month</div><p class="who">Field Capture plus Never Lose a Lead: change orders and receipts on the job, missed-call text-back, quote follow-ups and review requests.</p></div>
-      <div class="card" style="--accent:#5b8c3a"><div class="tag">Track 3</div><h3>Route Package</h3><div class="price">$799 <small>setup</small></div><div class="permo">+ $149 a month</div><p class="who">Never Lose a Lead plus Route Day: missed calls and reviews handled, rain-day texts to the whole route, and late invoices followed up for you.</p></div>
+      <div class="card best" style="--accent:#e08a2c"><span class="badge">Most value</span><div class="tag">Track 1</div><h3>GC Package</h3><div class="price">$2,500 <small>setup</small></div><div class="permo">Care Plan Plus recommended</div><p class="who">Pay Right (all three levels) plus Field Capture: sub insurance and W-9s, lien waivers before every check, draws that go out right, and change orders and receipts from the job.</p></div>
+      <div class="card" style="--accent:#1e9a97"><div class="tag">Track 2</div><h3>Trades Package</h3><div class="price">$699 <small>setup</small></div><div class="permo">Care plan optional</div><p class="who">Field Capture plus Never Lose a Lead: change orders and receipts on the job, missed-call text-back, quote follow-ups and review requests.</p></div>
+      <div class="card" style="--accent:#5b8c3a"><div class="tag">Track 3</div><h3>Route Package</h3><div class="price">$799 <small>setup</small></div><div class="permo">Care plan optional</div><p class="who">Never Lose a Lead plus Route Day: missed calls and reviews handled, rain-day texts to the whole route, and late invoices followed up for you.</p></div>
     </div>
     <div class="kitprices">
       <h3>Or start with one kit</h3>
       <table>
-        <tr><th>Kit</th><th>Setup</th><th>Monthly</th></tr>
-        <tr><td>Field Capture (receipts, change orders), the easy place to start</td><td>$299</td><td>$49</td></tr>
-        <tr><td>Never Lose a Lead</td><td>$499</td><td>$99</td></tr>
-        <tr><td>Route Day</td><td>$499</td><td>$79</td></tr>
-        <tr><td>Pay Right (Paperwork Guard / Pay Right / Bill Right)</td><td>$750 / $1,500 / $2,500</td><td>$149</td></tr>
-        <tr><td>Insurance Jobs (restoration GCs)</td><td>$1,000</td><td>$149</td></tr>
-        <tr><td>Crew Helper (add-on)</td><td>$499</td><td>$49</td></tr>
+        <tr><th>Kit</th><th>Setup</th><th>Care plan</th></tr>
+        <tr><td>Field Capture (receipts, change orders), the easy place to start</td><td>$299</td><td>Optional</td></tr>
+        <tr><td>Never Lose a Lead</td><td>$499</td><td>Recommended</td></tr>
+        <tr><td>Route Day</td><td>$499</td><td>Optional</td></tr>
+        <tr><td>Pay Right (Paperwork Guard / Pay Right / Bill Right)</td><td>$750 / $1,500 / $2,500</td><td>Plus recommended</td></tr>
+        <tr><td>Insurance Jobs (restoration GCs)</td><td>$1,000</td><td>Plus recommended</td></tr>
+        <tr><td>Crew Helper (add-on)</td><td>$499</td><td>Optional</td></tr>
       </table>
     </div>
-    <p class="note"><b>Simple terms:</b> half of the setup up front, half when it's working. The monthly includes up to an hour of changes and normal text volume. Your phone line, sheet and accounts are in your name, so they stay yours.</p>
+    <p class="note"><b>Simple terms:</b> half of the setup up front, half when it's working. Your phone line, sheet and accounts are in your name, so they stay yours, with or without a care plan.</p>
+    <div class="block-care" id="care">
+      <h3 style="font-size:26px;margin-top:56px">Care plans: optional, month to month</h3>
+      <p class="sub" style="margin-bottom:0">Once it's built, it's yours and it keeps running. Every setup includes 60 days of support. After that, a care plan keeps me on call. You can skip it, cancel any time, or pay only when you need a fix.</p>
+      <div class="care">
+        <div class="card" style="--accent:#5b6b80"><div class="tag">No plan</div><h3>Pay as you go</h3><div class="price">$150 <small>per fix</small></div><p class="who">It's yours and it runs on its own. If something breaks or you want a change, I fix it for a flat fee.</p></div>
+        <div class="card" style="--accent:#1e9a97"><div class="tag">Care Plan</div><h3>Keep it running</h3><div class="price">$49 <small>a month</small></div><ul>
+          <li>Fixes when Apple, Google, your phone line or the texting carriers change something and a step stops working</li>
+          <li>Up to 30 minutes of small changes a month: a new sub, a new job type, new prices</li>
+          <li>Questions by text or email, answered within one business day</li>
+        </ul></div>
+        <div class="card best" style="--accent:#e08a2c"><span class="badge">Best for GCs</span><div class="tag">Care Plan Plus</div><h3>Keep it right</h3><div class="price">$99 <small>a month</small></div><ul>
+          <li>Everything in the Care Plan, with up to an hour of changes a month</li>
+          <li>A monthly check-up of your sheet: missed waivers, lapsed insurance, extras or invoices that never went out</li>
+          <li>Rule updates: Florida waiver forms and deadlines, texting consent rules, Google review rules</li>
+          <li>New hires and crew added to the checklists and texts</li>
+          <li>Same-day answers on weekdays</li>
+        </ul></div>
+      </div>
+      <div class="costs">
+        <h3>What you pay the apps directly</h3>
+        These are in your name, so they stay yours. Rough costs:
+        <ul>
+          <li>A business text line (for example Quo): about $15-$25 a month, for the kits that text customers</li>
+          <li>An AI plan for reading receipts, invoices and insurance certificates: about $20 a month</li>
+          <li>E-sign for change orders, if you want signatures: about $15-$25 a month</li>
+        </ul>
+        Most owners already pay for QuickBooks or Jobber. We set those up right and use them, not replace them.
+      </div>
+    </div>
+
     <p class="note"><a href="whats-in-each-package.html" style="color:var(--amber);font-weight:700">See what's in each package and level &rarr;</a></p>
     <p class="note"><b>Not sure yet?</b> Start with a $500 pilot on one problem. If you keep going, the full $500 goes toward your setup.</p>
   </div>
