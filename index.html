@@ -77,6 +77,18 @@
   .about{background:#fff}
   .about .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:center}
   .quote{font-size:clamp(19px,2.3vw,24px);font-weight:500;line-height:1.55;border-left:4px solid var(--amber);padding-left:28px}
+  .price{font-size:38px;font-weight:800;color:var(--navy);line-height:1.1;margin:6px 0 2px}
+  .price small{font-size:15px;font-weight:600;color:var(--gray)}
+  .permo{font-weight:700;color:var(--accent,var(--amber));margin-bottom:14px}
+  .card.best{border:2px solid var(--amber);box-shadow:0 18px 40px rgba(20,36,63,.10)}
+  .badge{position:absolute;top:18px;right:18px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;background:var(--amber);color:#fff;padding:5px 10px;border-radius:999px}
+  .kitprices{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 30px}
+  .kitprices h3{margin-bottom:12px}
+  .kitprices table{width:100%;border-collapse:collapse;font-size:15px}
+  .kitprices td{padding:10px 0;border-top:1px solid var(--line)}
+  .kitprices td:nth-child(n+2){text-align:right;white-space:nowrap;font-weight:600;padding-left:16px}
+  .kitprices th{text-align:right;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);padding-bottom:6px}
+  .kitprices th:first-child{text-align:left}
   .sig{margin-top:18px;font-weight:700;font-size:15px}
   .sig span{display:block;font-weight:500;color:var(--gray)}
   .contact{padding:96px 0}
@@ -105,7 +117,7 @@
 <header>
   <div class="wrap">
     <a href="/"><img src="img/tmt-lockup.svg" alt="The Modern Trades"></a>
-    <nav><a href="#tracks">Who it's for</a><a href="#problems">Problems we fix</a><a href="#how">How it works</a><a href="#about">About</a><a class="cta" href="#contact">Book a free call</a></nav>
+    <nav><a href="#tracks">Who it's for</a><a href="#problems">Problems we fix</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#about">About</a><a class="cta" href="#contact">Book a free call</a></nav>
   </div>
 </header>
 
@@ -235,6 +247,32 @@
       <div class="card" style="--accent:#e08a2c"><div class="tag">Restoration GCs</div><h3>Insurance Jobs</h3><p class="who">Mortgage company release steps tracked and supplement packages built from your photos. Paperwork only.</p></div>
     </div>
     <p class="note"><b>Straight talk:</b> this won't make a slow GC pay on purpose or find you more workers. It takes away the paperwork excuses and gives you your time back.</p>
+  </div>
+</section>
+
+<section id="pricing" style="background:#fff">
+  <div class="wrap">
+    <div class="kicker">Pricing</div>
+    <h2>One setup fee. A small monthly to keep it running.</h2>
+    <p class="sub">Most businesses start with the package for their track. The setup fee covers building it with you on your real jobs. The monthly covers your business text line, the AI, and small changes as you go.</p>
+    <div class="grid">
+      <div class="card best" style="--accent:#e08a2c"><span class="badge">Most value</span><div class="tag">Track 1</div><h3>GC Package</h3><div class="price">$2,500 <small>setup</small></div><div class="permo">+ $199 a month</div><p class="who">Pay Right plus Field Capture: sub insurance and W-9s, lien waivers before every check, draws that go out right, and change orders and receipts from the job.</p></div>
+      <div class="card" style="--accent:#1e9a97"><div class="tag">Track 2</div><h3>Trades Package</h3><div class="price">$999 <small>setup</small></div><div class="permo">+ $149 a month</div><p class="who">Field Capture plus Never Lose a Lead: change orders and receipts on the job, missed-call text-back, quote follow-ups and review requests.</p></div>
+      <div class="card" style="--accent:#5b8c3a"><div class="tag">Track 3</div><h3>Route Package</h3><div class="price">$799 <small>setup</small></div><div class="permo">+ $129 a month</div><p class="who">Never Lose a Lead plus Route Day: missed calls and reviews handled, rain-day texts to the whole route, and late invoices followed up for you.</p></div>
+    </div>
+    <div class="kitprices">
+      <h3>Or start with one kit</h3>
+      <table>
+        <tr><th>Kit</th><th>Setup</th><th>Monthly</th></tr>
+        <tr><td>Field Capture (receipts, change orders)</td><td>$299</td><td>$49</td></tr>
+        <tr><td>Never Lose a Lead</td><td>$499</td><td>$99</td></tr>
+        <tr><td>Route Day</td><td>$499</td><td>$79</td></tr>
+        <tr><td>Pay Right (Paperwork Guard / Pay Right / Bill Right)</td><td>$500 / $1,000 / $1,500</td><td>$100-$150</td></tr>
+        <tr><td>Insurance Jobs (restoration GCs)</td><td>$750</td><td>$99</td></tr>
+        <tr><td>Crew Helper (add-on)</td><td>$299</td><td>$29</td></tr>
+      </table>
+    </div>
+    <p class="note"><b>Not sure yet?</b> Start with a $1,000 pilot on one problem. If you keep going, the full $1,000 goes toward your setup.</p>
   </div>
 </section>
 
