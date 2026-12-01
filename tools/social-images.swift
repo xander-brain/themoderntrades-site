@@ -1,4 +1,4 @@
-// Draws TMT social images: square profile picture and Facebook cover.
+// Draws TMT social images: square profile picture, Facebook cover and LinkedIn cover.
 // Usage: swift social-images.swift <out-folder>
 import AppKit
 let out = CommandLine.arguments[1]
@@ -40,5 +40,14 @@ save(1640, 624, "TMT facebook cover 1640x624.png") {
     text("THE MODERN", font(40, ["Montserrat-Bold","AvenirNext-Bold"], .bold), NSColor(white: 0.8, alpha: 1), 12, at: NSPoint(x: 700, y: 170))
     text("TRADES", font(120, ["Montserrat-Black","AvenirNext-Heavy"], .black), .white, 4, at: NSPoint(x: 692, y: 215))
     text("Get paid right. Get your evenings back.", font(38, ["Montserrat-Medium","AvenirNext-Medium"], .medium), amber, 0.5, at: NSPoint(x: 700, y: 380))
+}
+// LinkedIn company cover 1128x191: navy, hex + name + tagline, centered (LinkedIn covers the left with the logo on mobile).
+save(1128, 191, "TMT linkedin cover 1128x191.png") {
+    navy.setFill(); NSBezierPath(rect: NSRect(x: 0, y: 0, width: 1128, height: 191)).fill()
+    amber.setFill(); NSBezierPath(rect: NSRect(x: 0, y: 185, width: 1128, height: 6)).fill()
+    let s: CGFloat = 0.62; drawHex(NSPoint(x: 330, y: 95 - 120 * s), s)
+    text("THE MODERN", font(16, ["Montserrat-Bold","AvenirNext-Bold"], .bold), NSColor(white: 0.8, alpha: 1), 5, at: NSPoint(x: 500, y: 40))
+    text("TRADES", font(50, ["Montserrat-Black","AvenirNext-Heavy"], .black), .white, 2, at: NSPoint(x: 496, y: 58))
+    text("Get paid right. Get your evenings back.", font(17, ["Montserrat-Medium","AvenirNext-Medium"], .medium), amber, 0.3, at: NSPoint(x: 500, y: 128))
 }
 print("ok")
