@@ -108,6 +108,30 @@
   footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
   footer img{height:30px}
   footer a{color:var(--gray)}
+  /* ROI calculators */
+  .calc{margin-top:48px;background:#fff;border:2px solid var(--amber);border-radius:24px;box-shadow:0 18px 44px rgba(20,36,63,.10);overflow:hidden;scroll-margin-top:90px}
+  .calc-head{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:26px 30px}
+  .calc-head .kicker{color:var(--amber2);margin-bottom:6px}
+  .calc-head h3{font-size:24px;line-height:1.25;margin-bottom:6px}
+  .calc-head p{color:rgba(255,255,255,.8);font-size:15px}
+  .calc-body{display:grid;grid-template-columns:1.1fr 1fr;gap:0}
+  .calc-in{padding:26px 30px;display:grid;gap:16px;align-content:start}
+  .calc-in label{display:grid;grid-template-columns:1fr 120px;gap:14px;align-items:center;font-size:15px;font-weight:600}
+  .calc-in label small{display:block;font-weight:500;color:var(--gray);font-size:13px}
+  .calc-in input{font:inherit;font-size:18px;font-weight:700;color:var(--navy);width:100%;padding:10px 12px;border:1px solid #cfd6de;border-radius:12px;text-align:right;background:var(--bg)}
+  .calc-in input:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(224,138,44,.2);background:#fff}
+  .calc-out{background:var(--bg);border-left:1px solid var(--line);padding:26px 30px;display:flex;flex-direction:column;gap:12px}
+  .calc-out .big{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray)}
+  .calc-out .num{font-size:clamp(36px,5vw,48px);font-weight:800;color:var(--amber);line-height:1}
+  .calc-out .lines{display:grid;gap:6px;font-size:15px}
+  .calc-out .lines div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:6px}
+  .calc-out .lines b{white-space:nowrap}
+  .calc-out .pay{font-weight:600;font-size:15px;background:#fff;border-left:4px solid var(--amber);border-radius:10px;padding:12px 14px}
+  .calc-out .btn{align-self:flex-start;margin-top:4px}
+  .calc-fine{font-size:12px;color:var(--gray)}
+  .trylink{display:inline-block;margin-top:18px;font-weight:700;font-size:14px;color:var(--accent,var(--amber));text-decoration:none}
+  .trylink:hover{text-decoration:underline}
+  @media (max-width:820px){.calc-body{grid-template-columns:1fr}.calc-out{border-left:0;border-top:1px solid var(--line)}.calc-in label{grid-template-columns:1fr 100px}.calc-head,.calc-in,.calc-out{padding:22px}}
   @media (max-width:980px){.grid,.quotes,.steps{grid-template-columns:1fr}.about .wrap{grid-template-columns:1fr;gap:28px}}
   @media (max-width:820px){
     header nav a:not(.cta){display:none}
@@ -124,7 +148,7 @@
 <header>
   <div class="wrap">
     <a href="/"><img src="img/tmt-lockup.svg" alt="The Modern Trades"></a>
-    <nav><a href="#tracks">Who it's for</a><a href="#problems">Problems we fix</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#about">About</a><a class="cta" href="#contact">Book a free call</a></nav>
+    <nav><a href="#tracks">Who it's for</a><a href="#problems">Problems we fix</a><a href="#calc-full">Your numbers</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#about">About</a><a class="cta" href="#contact">Book a free call</a></nav>
   </div>
 </header>
 
@@ -153,6 +177,26 @@
     <div style="max-width:340px;margin:0 auto;border-radius:18px;overflow:hidden;background:var(--navy);box-shadow:0 18px 40px rgba(11,22,40,.25)">
       <video src="video/route-log.mp4" poster="video/route-log-poster.jpg" controls playsinline preload="metadata" style="display:block;width:100%;aspect-ratio:9/16;background:var(--navy)"></video>
     </div>
+    <div class="calc" id="calc-voice" data-calc="calc-voice">
+      <div class="calc-head"><div class="kicker">Try your real numbers</div><h3>Don't believe it would work for your business? Let's try your real numbers...</h3><p>Drop your real numbers in below and see what forgotten extras and late-night paperwork are actually costing you.</p></div>
+      <div class="calc-body">
+        <div class="calc-in">
+          <label><span>Jobs a week</span><input type="number" inputmode="decimal" min="0" id="v-jobs" value="8"></label>
+          <label><span>Out of 10 jobs, how many have an extra or receipt that never gets billed?<small>Be honest. Most guys say 1 to 3.</small></span><input type="number" inputmode="decimal" min="0" id="v-rate" value="2"></label>
+          <label><span>Average missed amount ($)<small>A box, an hour, a trip to the store</small></span><input type="number" inputmode="decimal" min="0" id="v-amt" value="120"></label>
+          <label><span>Hours a week of paperwork after hours</span><input type="number" inputmode="decimal" min="0" id="v-hrs" value="5"></label>
+          <label><span>What an hour of your time is worth ($)</span><input type="number" inputmode="decimal" min="0" id="v-hr" value="50"></label>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <div class="big">What it's costing you a year</div>
+          <div class="num" data-o="total">$0</div>
+          <div class="lines" data-o="lines"></div>
+          <div class="pay" data-o="pay"></div>
+          <a class="btn primary" href="#contact">Show me this on my phone</a>
+          <div class="calc-fine">Your numbers, your estimate. Nothing you type here is saved or sent.</div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -174,6 +218,7 @@
           <li>Crew check-ins and running-late texts to homeowners</li>
           <li>Simple job updates for your clients</li>
         </ul>
+        <a class="trylink" href="#calc-full">Run your numbers &darr;</a>
       </div>
       <div class="card" style="--accent:#1e9a97">
         <div class="tag">Track 2</div>
@@ -187,6 +232,7 @@
           <li>Invoices built from the job, and a clear trail to get paid by the GC</li>
           <li>Roofers and remediation companies: photo reports, drying logs and insurance-claim paperwork, from someone who has worked the claims side</li>
         </ul>
+        <a class="trylink" href="#calc-missed">What are missed calls costing you? &darr;</a>
       </div>
       <div class="card" style="--accent:#5b8c3a">
         <div class="tag">Track 3</div>
@@ -199,6 +245,7 @@
           <li>Rain-day texts to the whole route, and visit photos your customers see</li>
           <li>Missed-call text-back and review requests</li>
         </ul>
+        <a class="trylink" href="#calc-route">Run your route's numbers &darr;</a>
       </div>
     </div>
   </div>
@@ -234,6 +281,25 @@
       <div class="q" data-t="service">"Fifty small invoices, and ten of them are late."<span>Service business</span><p class="fixline"><b>The fix:</b> Autopay and friendly reminders set up in what you already use.</p></div>
       <div class="q" data-t="trades service">"My new helper quit, and I'm training another one."<span>Trades and service</span><p class="fixline"><b>The fix:</b> Explain each job once, out loud. It becomes a checklist on every new hire's phone.</p></div>
     </div>
+    <div class="calc" id="calc-missed" data-calc="calc-missed">
+      <div class="calc-head"><div class="kicker">Try your real numbers</div><h3>Don't believe it would work for your business? Let's try your real numbers...</h3><p>Every call you miss on a ladder is a job someone else books. Put in your real numbers and see what it adds up to.</p></div>
+      <div class="calc-body">
+        <div class="calc-in">
+          <label><span>Missed calls a week<small>Check your phone's recent calls</small></span><input type="number" inputmode="decimal" min="0" id="m-calls" value="6"></label>
+          <label><span>Out of 10 missed calls, how many are new customers?</span><input type="number" inputmode="decimal" min="0" id="m-new" value="4"></label>
+          <label><span>Out of 10 new customers you talk to, how many hire you?</span><input type="number" inputmode="decimal" min="0" id="m-close" value="4"></label>
+          <label><span>Average job ($)</span><input type="number" inputmode="decimal" min="0" id="m-job" value="450"></label>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <div class="big">What it's costing you a year</div>
+          <div class="num" data-o="total">$0</div>
+          <div class="lines" data-o="lines"></div>
+          <div class="pay" data-o="pay"></div>
+          <a class="btn primary" href="#contact">Stop losing those calls</a>
+          <div class="calc-fine">Your numbers, your estimate. Nothing you type here is saved or sent.</div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -251,6 +317,56 @@
       <div class="card" style="--accent:#e08a2c"><div class="tag">Restoration GCs</div><h3>Insurance Jobs</h3><p class="who">Mortgage company release steps tracked and supplement packages built from your photos. Paperwork only.</p></div>
     </div>
     <p class="note"><b>Straight talk:</b> this won't make a slow GC pay on purpose or find you more workers. It takes away the paperwork excuses and gives you your time back.</p>
+    <div class="calc" id="calc-route" data-calc="calc-route">
+      <div class="calc-head"><div class="kicker">Try your real numbers</div><h3>Don't believe it would work for your business? Let's try your real numbers...</h3><p>Lawn, pool, pest or cleaning: put in your route and see what slips through between the stop and the invoice.</p></div>
+      <div class="calc-body">
+        <div class="calc-in">
+          <label><span>Average price per visit ($)</span><input type="number" inputmode="decimal" min="0" id="r-price" value="45"></label>
+          <label><span>Extras a week that never make the invoice<small>Hedges, cleanup, a chemical add, a second trip</small></span><input type="number" inputmode="decimal" min="0" id="r-extras" value="3"></label>
+          <label><span>Average extra ($)</span><input type="number" inputmode="decimal" min="0" id="r-extra" value="30"></label>
+          <label><span>Visits a month that never get billed</span><input type="number" inputmode="decimal" min="0" id="r-miss" value="2"></label>
+          <label><span>Hours a week doing invoices and chasing payments</span><input type="number" inputmode="decimal" min="0" id="r-hrs" value="3"></label>
+          <label><span>What an hour of your time is worth ($)</span><input type="number" inputmode="decimal" min="0" id="r-hr" value="40"></label>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <div class="big">What it's costing you a year</div>
+          <div class="num" data-o="total">$0</div>
+          <div class="lines" data-o="lines"></div>
+          <div class="pay" data-o="pay"></div>
+          <a class="btn primary" href="#contact">Show me the Route Log</a>
+          <div class="calc-fine">Your numbers, your estimate. Nothing you type here is saved or sent.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="numbers" style="padding-top:0">
+  <div class="wrap">
+    <div class="calc" id="calc-full" data-calc="calc-full">
+      <div class="calc-head"><div class="kicker">Get Paid Right: the whole picture</div><h3>Don't believe it would work for your business? Let's try your real numbers...</h3><p>Forgotten extras, missed calls and nights at the kitchen table, all in one number. Drop your real numbers in below and see what it's actually costing you.</p></div>
+      <div class="calc-body">
+        <div class="calc-in">
+          <label><span>Jobs a month</span><input type="number" inputmode="decimal" min="0" id="f-jobs" value="15"></label>
+          <label><span>Out of 10 jobs, how many have extra work or a receipt that never gets billed?</span><input type="number" inputmode="decimal" min="0" id="f-rate" value="2"></label>
+          <label><span>Average missed amount ($)</span><input type="number" inputmode="decimal" min="0" id="f-amt" value="250"></label>
+          <label><span>Missed calls a week</span><input type="number" inputmode="decimal" min="0" id="f-calls" value="4"></label>
+          <label><span>Out of 10 missed calls, how many are new customers?</span><input type="number" inputmode="decimal" min="0" id="f-new" value="4"></label>
+          <label><span>Out of 10 new customers, how many hire you?</span><input type="number" inputmode="decimal" min="0" id="f-close" value="3"></label>
+          <label><span>Average job ($)</span><input type="number" inputmode="decimal" min="0" id="f-job" value="1500"></label>
+          <label><span>Hours a week of paperwork after hours</span><input type="number" inputmode="decimal" min="0" id="f-hrs" value="6"></label>
+          <label><span>What an hour of your time is worth ($)</span><input type="number" inputmode="decimal" min="0" id="f-hr" value="60"></label>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <div class="big">What it's costing you a year</div>
+          <div class="num" data-o="total">$0</div>
+          <div class="lines" data-o="lines"></div>
+          <div class="pay" data-o="pay"></div>
+          <a class="btn primary" href="#contact">Book my free 30-minute call</a>
+          <div class="calc-fine">Your numbers, your estimate. Nothing you type here is saved or sent.</div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -359,6 +475,45 @@ document.querySelectorAll('.f').forEach(function(b){b.addEventListener('click',f
   document.querySelectorAll('.f').forEach(function(x){x.classList.toggle('on',x===b)});
   document.querySelectorAll('.quotes .q').forEach(function(q){q.hidden=!(f==='all'||q.getAttribute('data-t').split(' ').indexOf(f)>-1)});
 })});
+</script>
+
+<script>
+/* ROI calculators: plain math, nothing saved or sent. Weeks in a working year = 50. */
+(function(){
+  var $=function(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)&&v>0?v:0};
+  var money=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+  var weeks=function(cost,perYear){if(perYear<=0)return '';var w=cost/(perYear/52);return w<1?'less than a week':(w<2?'about a week':'about '+Math.ceil(w)+' weeks')};
+  var C={
+    'calc-voice':function(){
+      var lost=$('v-jobs')*($('v-rate')/10)*$('v-amt')*50, hrs=$('v-hrs')*50, time=hrs*$('v-hr');
+      return {total:lost+time,lines:[['Extras and receipts never billed',money(lost)],['Your evenings: '+Math.round(hrs).toLocaleString('en-US')+' hours a year',money(time)]],
+        pay:'Field Capture is a $299 setup. At your numbers, the unbilled extras alone pay for it in '+(weeks(299,lost)||'a few weeks')+'.'};
+    },
+    'calc-missed':function(){
+      var calls=$('m-calls')*52, jobs=calls*($('m-new')/10)*($('m-close')/10), lost=jobs*$('m-job'), back=lost*0.25;
+      return {total:lost,lines:[['Missed calls a year',Math.round(calls).toLocaleString('en-US')],['Jobs that likely went to someone else',Math.round(jobs).toLocaleString('en-US')],['If a text back in a minute wins just 1 in 4 of them',money(back)]],
+        pay:'Never Lose a Lead is a $499 setup. Winning back 1 in 4 of those jobs pays for it in '+(weeks(499,back)||'a few weeks')+'.'};
+    },
+    'calc-route':function(){
+      var extras=$('r-extras')*$('r-extra')*50, visits=$('r-miss')*12*$('r-price'), hrs=$('r-hrs')*50, time=hrs*$('r-hr');
+      return {total:extras+visits+time,lines:[['Extras that never make the invoice',money(extras)],['Visits that never get billed',money(visits)],['Invoicing time: '+Math.round(hrs).toLocaleString('en-US')+' hours a year',money(time)]],
+        pay:'Route Day is a $499 setup. At your numbers, the missed billing alone pays for it in '+(weeks(499,extras+visits)||'a few weeks')+'.'};
+    },
+    'calc-full':function(){
+      var extras=$('f-jobs')*12*($('f-rate')/10)*$('f-amt'), calls=$('f-calls')*52*($('f-new')/10)*($('f-close')/10)*$('f-job'), hrs=$('f-hrs')*50, time=hrs*$('f-hr'), money_lost=extras+calls*0.25;
+      return {total:extras+calls+time,lines:[['Extra work and receipts never billed',money(extras)],["Work lost to missed calls (job totals)",money(calls)],['Your evenings: '+Math.round(hrs).toLocaleString('en-US')+' hours a year',money(time)]],
+        pay:'Even the full GC Package ($2,500 setup) pays for itself in '+(weeks(2500,money_lost)||'a few months')+', counting only the unbilled extras and 1 in 4 of the missed-call jobs.'};
+    }
+  };
+  Object.keys(C).forEach(function(id){
+    var box=document.getElementById(id); if(!box)return;
+    var run=function(){var r=C[id]();
+      box.querySelector('[data-o=total]').textContent=money(r.total);
+      box.querySelector('[data-o=lines]').innerHTML=r.lines.map(function(l){return '<div><span>'+l[0]+'</span><b>'+l[1]+'</b></div>'}).join('');
+      box.querySelector('[data-o=pay]').textContent=r.pay;};
+    box.addEventListener('input',run); run();
+  });
+})();
 </script>
 </body>
 </html>
