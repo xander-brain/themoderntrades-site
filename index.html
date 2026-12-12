@@ -131,6 +131,7 @@
   .calc-fine{font-size:12px;color:var(--gray)}
   .trylink{display:inline-block;margin-top:18px;font-weight:700;font-size:14px;color:var(--accent,var(--amber));text-decoration:none}
   .trylink:hover{text-decoration:underline}
+  @media (max-width:600px){.kitprices tr{display:grid;grid-template-columns:1fr fit-content(120px);gap:2px 14px;border-top:1px solid var(--line);padding:10px 0}.kitprices tr:has(th){display:none}.kitprices td,.kitprices td:nth-child(n+2){border:0;padding:0}.kitprices td:nth-child(2){white-space:normal}.kitprices td:nth-child(3){grid-column:1/-1;text-align:left;color:var(--gray);font-size:13px}.kitprices td:nth-child(3)::before{content:'Care plan: '}}
   @media (max-width:820px){.calc-body{grid-template-columns:1fr}.calc-out{border-left:0;border-top:1px solid var(--line)}.calc-in label{grid-template-columns:1fr 100px}.calc-head,.calc-in,.calc-out{padding:22px}}
   @media (max-width:980px){.grid,.quotes,.steps{grid-template-columns:1fr}.about .wrap{grid-template-columns:1fr;gap:28px}}
   @media (max-width:820px){
@@ -182,7 +183,7 @@
       <div class="calc-body">
         <div class="calc-in">
           <label><span>Jobs a week</span><input type="number" inputmode="decimal" min="0" id="v-jobs" value="8"></label>
-          <label><span>Out of 10 jobs, how many have an extra or receipt that never gets billed?<small>Be honest. Most guys say 1 to 3.</small></span><input type="number" inputmode="decimal" min="0" id="v-rate" value="2"></label>
+          <label><span>Out of 10 jobs, how many have an extra or receipt that never gets billed?<small>A rough guess is fine.</small></span><input type="number" inputmode="decimal" min="0" max="10" id="v-rate" value="2"></label>
           <label><span>Average missed amount ($)<small>A box, an hour, a trip to the store</small></span><input type="number" inputmode="decimal" min="0" id="v-amt" value="120"></label>
           <label><span>Hours a week of paperwork after hours</span><input type="number" inputmode="decimal" min="0" id="v-hrs" value="5"></label>
           <label><span>What an hour of your time is worth ($)</span><input type="number" inputmode="decimal" min="0" id="v-hr" value="50"></label>
@@ -286,8 +287,8 @@
       <div class="calc-body">
         <div class="calc-in">
           <label><span>Missed calls a week<small>Check your phone's recent calls</small></span><input type="number" inputmode="decimal" min="0" id="m-calls" value="6"></label>
-          <label><span>Out of 10 missed calls, how many are new customers?</span><input type="number" inputmode="decimal" min="0" id="m-new" value="4"></label>
-          <label><span>Out of 10 new customers you talk to, how many hire you?</span><input type="number" inputmode="decimal" min="0" id="m-close" value="4"></label>
+          <label><span>Out of 10 missed calls, how many are new customers?</span><input type="number" inputmode="decimal" min="0" max="10" id="m-new" value="4"></label>
+          <label><span>Out of 10 new customers you talk to, how many hire you?</span><input type="number" inputmode="decimal" min="0" max="10" id="m-close" value="4"></label>
           <label><span>Average job ($)</span><input type="number" inputmode="decimal" min="0" id="m-job" value="450"></label>
         </div>
         <div class="calc-out" aria-live="polite">
@@ -296,7 +297,7 @@
           <div class="lines" data-o="lines"></div>
           <div class="pay" data-o="pay"></div>
           <a class="btn primary" href="https://cal.com/themoderntrades/intro" target="_blank" rel="noopener">Book a call to stop losing those calls</a>
-          <div class="calc-fine">Your numbers, your estimate. Nothing you type here is saved or sent.</div>
+          <div class="calc-fine">Your numbers, your estimate, not a promise. Missed-call jobs are counted at full job price, not profit. Nothing you type here is saved or sent.</div>
         </div>
       </div>
     </div>
@@ -348,11 +349,11 @@
       <div class="calc-body">
         <div class="calc-in">
           <label><span>Jobs a month</span><input type="number" inputmode="decimal" min="0" id="f-jobs" value="15"></label>
-          <label><span>Out of 10 jobs, how many have extra work or a receipt that never gets billed?</span><input type="number" inputmode="decimal" min="0" id="f-rate" value="2"></label>
+          <label><span>Out of 10 jobs, how many have extra work or a receipt that never gets billed?</span><input type="number" inputmode="decimal" min="0" max="10" id="f-rate" value="2"></label>
           <label><span>Average missed amount ($)</span><input type="number" inputmode="decimal" min="0" id="f-amt" value="250"></label>
           <label><span>Missed calls a week</span><input type="number" inputmode="decimal" min="0" id="f-calls" value="4"></label>
-          <label><span>Out of 10 missed calls, how many are new customers?</span><input type="number" inputmode="decimal" min="0" id="f-new" value="4"></label>
-          <label><span>Out of 10 new customers, how many hire you?</span><input type="number" inputmode="decimal" min="0" id="f-close" value="3"></label>
+          <label><span>Out of 10 missed calls, how many are new customers?</span><input type="number" inputmode="decimal" min="0" max="10" id="f-new" value="4"></label>
+          <label><span>Out of 10 new customers, how many hire you?</span><input type="number" inputmode="decimal" min="0" max="10" id="f-close" value="3"></label>
           <label><span>Average job ($)</span><input type="number" inputmode="decimal" min="0" id="f-job" value="1500"></label>
           <label><span>Hours a week of paperwork after hours</span><input type="number" inputmode="decimal" min="0" id="f-hrs" value="6"></label>
           <label><span>What an hour of your time is worth ($)</span><input type="number" inputmode="decimal" min="0" id="f-hr" value="60"></label>
@@ -363,7 +364,7 @@
           <div class="lines" data-o="lines"></div>
           <div class="pay" data-o="pay"></div>
           <a class="btn primary" href="https://cal.com/themoderntrades/intro" target="_blank" rel="noopener">Book my free 30-minute call</a>
-          <div class="calc-fine">Your numbers, your estimate. Nothing you type here is saved or sent.</div>
+          <div class="calc-fine">Your numbers, your estimate, not a promise. Missed-call jobs are counted at full job price, not profit. Nothing you type here is saved or sent.</div>
         </div>
       </div>
     </div>
@@ -482,27 +483,29 @@ document.querySelectorAll('.f').forEach(function(b){b.addEventListener('click',f
 (function(){
   var $=function(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)&&v>0?v:0};
   var money=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+  var ten=function(id){return Math.min($(id),10)/10}; /* "out of 10" answers can't go past 10 */
+  var NONE='Put in your numbers to see how fast it pays for itself.';
   var weeks=function(cost,perYear){if(perYear<=0)return '';var w=cost/(perYear/52);return w<1?'less than a week':(w<2?'about a week':'about '+Math.ceil(w)+' weeks')};
   var C={
     'calc-voice':function(){
-      var lost=$('v-jobs')*($('v-rate')/10)*$('v-amt')*50, hrs=$('v-hrs')*50, time=hrs*$('v-hr');
+      var lost=$('v-jobs')*ten('v-rate')*$('v-amt')*50, hrs=$('v-hrs')*50, time=hrs*$('v-hr');
       return {total:lost+time,lines:[['Extras and receipts never billed',money(lost)],['Your evenings: '+Math.round(hrs).toLocaleString('en-US')+' hours a year',money(time)]],
-        pay:'Field Capture is a $299 setup. At your numbers, the unbilled extras alone pay for it in '+(weeks(299,lost)||'a few weeks')+'.'};
+        pay:lost>0?'Field Capture is a $299 setup. At your numbers, the unbilled extras alone pay for it in '+weeks(299,lost)+'.':NONE};
     },
     'calc-missed':function(){
-      var calls=$('m-calls')*52, jobs=calls*($('m-new')/10)*($('m-close')/10), lost=jobs*$('m-job'), back=lost*0.25;
+      var calls=$('m-calls')*52, jobs=calls*ten('m-new')*ten('m-close'), lost=jobs*$('m-job'), back=lost*0.25;
       return {total:lost,lines:[['Missed calls a year',Math.round(calls).toLocaleString('en-US')],['Jobs that likely went to someone else',Math.round(jobs).toLocaleString('en-US')],['If a text back in a minute wins just 1 in 4 of them',money(back)]],
-        pay:'Never Lose a Lead is a $499 setup. Winning back 1 in 4 of those jobs pays for it in '+(weeks(499,back)||'a few weeks')+'.'};
+        pay:back>0?'Never Lose a Lead is a $499 setup. Winning back 1 in 4 of those jobs brings in that much in '+weeks(499,back)+'.':NONE};
     },
     'calc-route':function(){
       var extras=$('r-extras')*$('r-extra')*50, visits=$('r-miss')*12*$('r-price'), hrs=$('r-hrs')*50, time=hrs*$('r-hr');
       return {total:extras+visits+time,lines:[['Extras that never make the invoice',money(extras)],['Visits that never get billed',money(visits)],['Invoicing time: '+Math.round(hrs).toLocaleString('en-US')+' hours a year',money(time)]],
-        pay:'Route Day is a $499 setup. At your numbers, the missed billing alone pays for it in '+(weeks(499,extras+visits)||'a few weeks')+'.'};
+        pay:extras+visits>0?'Route Day is a $499 setup. At your numbers, the missed billing alone pays for it in '+weeks(499,extras+visits)+'.':NONE};
     },
     'calc-full':function(){
-      var extras=$('f-jobs')*12*($('f-rate')/10)*$('f-amt'), calls=$('f-calls')*52*($('f-new')/10)*($('f-close')/10)*$('f-job'), hrs=$('f-hrs')*50, time=hrs*$('f-hr'), money_lost=extras+calls*0.25;
+      var extras=$('f-jobs')*12*ten('f-rate')*$('f-amt'), calls=$('f-calls')*52*ten('f-new')*ten('f-close')*$('f-job'), hrs=$('f-hrs')*50, time=hrs*$('f-hr'), money_lost=extras+calls*0.25;
       return {total:extras+calls+time,lines:[['Extra work and receipts never billed',money(extras)],["Work lost to missed calls (job totals)",money(calls)],['Your evenings: '+Math.round(hrs).toLocaleString('en-US')+' hours a year',money(time)]],
-        pay:'Even the full GC Package ($2,500 setup) pays for itself in '+(weeks(2500,money_lost)||'a few months')+', counting only the unbilled extras and 1 in 4 of the missed-call jobs.'};
+        pay:money_lost>0?'The full GC Package is a $2,500 setup. The unbilled extras plus 1 in 4 of the missed-call jobs add up to that in '+weeks(2500,money_lost)+'.':NONE};
     }
   };
   Object.keys(C).forEach(function(id){
