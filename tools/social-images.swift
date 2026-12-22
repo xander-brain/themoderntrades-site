@@ -50,4 +50,12 @@ save(1128, 191, "TMT linkedin cover 1128x191.png") {
     text("TRADES", font(50, ["Montserrat-Black","AvenirNext-Heavy"], .black), .white, 2, at: NSPoint(x: 496, y: 58))
     text("Get paid right. Get your evenings back.", font(17, ["Montserrat-Medium","AvenirNext-Medium"], .medium), amber, 0.3, at: NSPoint(x: 500, y: 128))
 }
+// YouTube banner 2560x1440: everything that matters sits in the centered 1546x423 safe area (phones show only that).
+save(2560, 1440, "TMT youtube banner 2560x1440.png") {
+    navy.setFill(); NSBezierPath(rect: NSRect(x: 0, y: 0, width: 2560, height: 1440)).fill()
+    let s: CGFloat = 1.45; drawHex(NSPoint(x: 740, y: 720 - 120 * s), s)
+    text("THE MODERN", font(40, ["Montserrat-Bold","AvenirNext-Bold"], .bold), NSColor(white: 0.8, alpha: 1), 12, at: NSPoint(x: 1110, y: 578))
+    text("TRADES", font(120, ["Montserrat-Black","AvenirNext-Heavy"], .black), .white, 4, at: NSPoint(x: 1102, y: 623))
+    text("Get paid right. Get your evenings back.", font(38, ["Montserrat-Medium","AvenirNext-Medium"], .medium), amber, 0.5, at: NSPoint(x: 1110, y: 788))
+}
 print("ok")
