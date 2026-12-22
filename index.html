@@ -75,7 +75,13 @@
   .step p{color:var(--gray);font-size:15px}
   .note{margin-top:28px;color:var(--gray);font-size:15px}
   .about{background:#fff}
-  .about .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:center}
+  .about .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:start}
+  .about .me{display:block;width:100%;max-width:340px;height:auto;border-radius:18px;margin-top:22px}
+  .story{margin:26px 0 24px}
+  .story h3{font-size:22px;font-weight:700;letter-spacing:-.3px;margin-bottom:10px}
+  .story p{color:var(--gray);font-size:17px;line-height:1.65;margin-bottom:14px}
+  .story .pull{color:inherit;font-size:21px;font-weight:700;line-height:1.4;border-left:4px solid #E08A2B;padding-left:16px;margin:20px 0}
+  @media(max-width:760px){.about .me{max-width:220px}}
   .quote{font-size:clamp(19px,2.3vw,24px);font-weight:500;line-height:1.55;border-left:4px solid var(--amber);padding-left:28px}
   .price{font-size:38px;font-weight:800;color:var(--navy);line-height:1.1;margin:6px 0 2px}
   .price small{font-size:15px;font-weight:600;color:var(--gray)}
@@ -165,8 +171,8 @@
 <section id="why">
   <div class="wrap">
     <div class="kicker">The real problem</div>
-    <h2>You're great at the work. The paperwork is what's costing you.</h2>
-    <p class="sub" style="margin-bottom:0">After a long day of jobs, calls and putting out fires, nobody wants to sit down at a computer. So it slides to tomorrow, then the next day, and by the time you get to it you can't remember everything, and that's money left on the table. I set it up so you just talk or snap a photo on the job, and the paperwork gets done for you. Nothing to remember later.</p>
+    <h2>You started your business for the freedom. The paperwork took it back.</h2>
+    <p class="sub" style="margin-bottom:0">You're great at the work. The paperwork is what's costing you. After a long day of jobs, calls and putting out fires, nobody wants to sit down at a computer. So it slides to tomorrow, then the next day, and by the time you get to it you can't remember everything, and that's money left on the table. I set it up so you just talk or snap a photo on the job, and the paperwork gets done for you. Nothing to remember later.</p>
   </div>
 </section>
 
@@ -447,9 +453,20 @@
     <div>
       <div class="kicker">Who's behind it</div>
       <h2>Built by someone who has done the work.</h2>
+      <img class="me" src="img/dave-poelvoorde.jpg" width="512" height="512" loading="lazy" alt="Dave Poelvoorde, founder of The Modern Trades">
     </div>
     <div>
-      <p class="quote">I've been on both sides of the paperwork. I spent about ten years working for contractors, and more recently sold for a general contractor. Then, as an insurance adjuster, I spent seven years reconciling claims with good contractors, roofers and mitigation companies, making sure they got paid what they deserved. I've watched great tradespeople lose money to a missed line item or a forgotten trip. The Modern Trades is how I help fix that, one business at a time.</p>
+      <p class="quote">I've been on both sides of the paperwork. I spent about ten years working for contractors, and more recently sold for a general contractor. Then, as an insurance adjuster, I spent seven years reconciling claims with good contractors, roofers and mitigation companies, making sure they got paid what they deserved. I've watched great tradespeople lose money to a missed line item or a forgotten trip.</p>
+      <div class="story">
+        <h3>Why I started this</h3>
+        <p>I started using AI for a simple reason: I didn't want to be replaced by someone else. It made me better, faster and more efficient, and I got things done quicker than I could have without it.</p>
+        <p>Then I realized how much the people in the trades need the same thing. You do great work. You work your butt off, and you know how to do it. But most of you hate the paperwork, and when you get home you want to be with your family, not at the kitchen table catching up.</p>
+        <p>I know what that's like. After a day of inspections I'd get back at five or six at night and still have to write them up. That time came out of my family's evening, and it put stress on them. They shouldn't have to deal with that, and neither should you.</p>
+        <p>There was a stretch where I worked twenty hours of a twenty-four hour day, seven days a week, for months. It was neat in the beginning because I was motivated. Then it burnt me out.</p>
+        <p>Most people start a business out of passion. You're good at something and you want to treat people right. You start it to give yourself freedom, and in the long run it takes the freedom away. When passion becomes a job, it stops being fun and turns into a burden.</p>
+        <p class="pull">I've lived that, and I want you to get it back.</p>
+        <p>The Modern Trades is how I help you do it, at whatever level fits your business, because everyone has different needs and different responsibilities.</p>
+      </div>
       <p class="sig">Dave Poelvoorde<span>Founder, The Modern Trades</span></p>
     </div>
   </div>
