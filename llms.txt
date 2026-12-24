@@ -1,0 +1,11 @@
+# The Modern Trades
+
+> The Modern Trades sets up simple AI tools for contractors and trade businesses: general contractors, specialty trades and subs (roofers, remediation, electricians, plumbers, HVAC) and service and route businesses (lawn care, pool, pest control, cleaning, handyman). It is based in Brevard County, Florida, and run by Dave Poelvoorde, a former insurance adjuster. It is a business name of Poelpro LLC.
+
+What it sets up: missed-call text-back, quote follow-ups, review requests, change orders and receipts captured by voice or photo on the job, sub insurance (COI) and W-9 tracking, Florida lien waiver checks before sub payments, and route-day texts.
+
+Contact: dave@themoderntrades.com
+
+## Pages
+- [Home](https://themoderntrades.com/): who it helps, the problems it fixes, pricing
+- [What's in each package](https://themoderntrades.com/whats-in-each-package.html): every package and kit, line by line
